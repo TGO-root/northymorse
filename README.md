@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/northymorse/assets/Logo-name.svg" width="140" alt="Northymorse logo" />
+  <img src="src/northymorse/assets/Logo-name.svg" width="280" alt="Northymorse logo" />
 </p>
 
 <h1 align="center">Northymorse</h1>
@@ -8,24 +8,49 @@
   Tap out Morse code with your hand. Your fist is the telegraph key.
 </p>
 
+<p align="center">
+  <a href="https://github.com/TGO-root/northymorse/releases"><img alt="Release" src="https://img.shields.io/badge/release-v0.1.0--preview-f7c948?style=flat-square"></a>
+  <img alt="Python" src="https://img.shields.io/badge/python-3.11-f7c948?style=flat-square">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-f7c948?style=flat-square">
+</p>
+
 ---
+
+## Preview
+
+<p align="center">
+  <img src="docs/screenshots/camera.png" width="820" alt="Main camera view with skeleton and transcript" />
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/island-expanded.png" width="100%" alt="Expanded dynamic island" /><br/>
+      <sub>Dynamic island settings</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/mono-3d.png" width="100%" alt="MONO 3D hand with glow" /><br/>
+      <sub>MONO 3D hand with golden glow</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="docs/screenshots/cheat-sheet.png" width="82%" alt="Morse cheat sheet popup with 3D hand" /><br/>
+      <sub>Morse cheat sheet with the 3D hand</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/demo.gif" width="720" alt="Typing HELLO with Morse gestures" /><br/>
+  <sub>Typing "HELLO" with gestures</sub>
+</p>
 
 ## Overview
 
 Northymorse watches your webcam, tracks your hand with MediaPipe, and turns open and close motions into dots and dashes. The Morse is decoded into text in a transcript bar below the camera, which you can edit by hand.
 
 The interface is a glass-style design in the logo's gold and black. Settings live in a dynamic-island panel that you can open with the mouse or with a gesture. A MONO 3D mode shows your hand as a lit, glowing 3D model rendered with OpenGL, and the Morse cheat sheet pops up over a blurred camera feed with an optional 3D hand beside the table.
-
-## Screenshots and demo
-
-
-| File | Content |
-|---|---|
-| `docs/screenshots/camera.png` | Main view with the camera, skeleton and transcript |
-| `docs/screenshots/island-expanded.png` | Expanded dynamic island |
-| `docs/screenshots/mono-3d.png` | MONO 3D hand with glow |
-| `docs/screenshots/cheat-sheet.png` | Cheat sheet popup with the 3D hand |
-| `docs/demo.gif` | Short screen recording of typing "HELLO" |
 
 ## Features
 
@@ -158,7 +183,7 @@ scripts/           interactive setup helpers (bash, zsh, PowerShell)
 
 **3D rendering.** MediaPipe returns 21 landmarks with relative depth. The renderer centres and scales them, draws the palm as triangles with per-face normals, draws each bone as a cylinder, and draws each joint as a sphere with a radius that depends on the joint. The glow is three additive, unlit passes drawn behind the solid mesh with depth writes disabled. This is a stylized skeleton model, not a full hand mesh. A MANO-style parametric model would give a more realistic shape.
 
-**Transcript editing.** The transcript is a `QLineEdit`. User edits call `Telegraph.set_text`, which splits the text on spaces. The last segment becomes the current word, so decoding continues from there. The transcript is not overwritten while it has focus.
+**Transcript editing.** The transcript is a `QLineEdit`, read-only by default. Enabling MANUAL EDIT pauses the decoder and gives the field focus. Closing the edit calls `Telegraph.set_text`, which splits the text on spaces. The last segment becomes the current word, so decoding continues from there.
 
 **Storage.** Copying the transcript also writes it to `~/.northymorse/last_transcript.txt`.
 
