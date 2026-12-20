@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Northymorse · Tap Morse code with your hand</title>
+  <meta name="description" content="Northymorse turns hand gestures into Morse code with computer vision. Learn Morse, play the Signal Drill, and download the preview." />
+  <meta name="theme-color" content="#07070a" />
+  <meta property="og:title" content="Northymorse · Tap Morse code with your hand" />
+  <meta property="og:description" content="Your fist is the telegraph key. Computer vision, Morse code, and a 3D OpenGL hand." />
+  <meta property="og:image" content="https://tgo-root.github.io/northymorse/assets/app-screenshot.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Northymorse home">
+    <img class="logo" src="assets/logo.svg" alt="Northymorse" />
+  </a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#morse">Morse</a>
+    <a href="#play">Play</a>
+    <a href="#download">Download</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section id="top" class="hero">
+  <canvas id="rain" class="rain" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <img class="hero-logo" src="assets/logo.svg" alt="" />
+    <p class="eyebrow">Computer vision · Morse code · OpenGL</p>
+    <h1>Your fist is the telegraph key.</h1>
+    <p class="lead">
+      Northymorse watches your webcam, tracks your hand, and turns short and long presses
+      into dots and dashes. The signal becomes text while you send it.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/TGO-root/northymorse/releases/tag/v0.1.0">Download preview</a>
+      <a class="btn" href="#play">Play the drill</a>
+      <a class="btn ghost" href="https://github.com/TGO-root/northymorse">Source code</a>
+    </div>
+    <p class="fine">Preview v0.1.0 · Windows, macOS, Linux · MIT License</p>
+  </div>
+  <div class="hero-visual">
+    <canvas id="hero-hand" class="hand-canvas" aria-label="Animated 3D hand, opening and closing"></canvas>
+    <span class="tag">FIST = KEY DOWN</span>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="section">
+  <div class="section-head reveal">
+    <p class="eyebrow">How it works</p>
+    <h2>What the machine sees, frame by frame</h2>
+    <p>Northymorse is a telegraph key you do not have to hold. The app reads your hand from the webcam, decides whether it is open or closed, and times each press like a radio operator would.</p>
+  </div>
+
+  <figure class="live reveal">
+    <div class="shot">
+      <img src="assets/app-screenshot.jpg" width="1170" height="832" loading="lazy"
+           alt="The Northymorse desktop window: a right hand tracked with 21 landmarks, the status bar reading TIMER, RIGHT HAND, CAMERA, x1.0, OPEN, and the transcript bar below the camera." />
+      <span class="pin pin-wrist" style="left:37.7%;top:43.6%"><i></i>WRIST · 0</span>
+      <span class="pin pin-index" style="left:45%;top:27.4%"><i></i>INDEX TIP · 8</span>
+      <span class="pin pin-pinky" style="left:59%;top:42.3%"><i></i>PINKY TIP · 20</span>
+      <span class="pin pin-state" style="left:50%;top:10%"><i></i>STATE · OPEN</span>
+      <span class="pin pin-edit" style="left:86%;top:88%"><i></i>MANUAL EDIT · COPY</span>
+    </div>
+    <figcaption>The desktop app. Skeleton on the hand, state in the status bar, and the transcript below the camera.</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li class="reveal"><b>01</b><h3>Capture</h3><p>Each webcam frame is flipped into a mirror view, like a selfie camera.</p></li>
+    <li class="reveal"><b>02</b><h3>Landmarks</h3><p>MediaPipe Hands finds 21 points on the hand, with relative depth.</p></li>
+    <li class="reveal"><b>03</b><h3>Extended?</h3><p>A finger counts as extended when its tip is 1.2 times farther from the wrist than its middle joint.</p></li>
+    <li class="reveal"><b>04</b><h3>State</h3><p>All fingers closed is FIST. All open is OPEN. Any other shape is ignored.</p></li>
+    <li class="reveal"><b>05</b><h3>Timing</h3><p>The time between FIST and OPEN decides the symbol. Under 0.35 seconds is a dot, longer is a dash.</p></li>
+    <li class="reveal"><b>06</b><h3>Decode</h3><p>Symbols form letters after a 0.55-second pause. Words are confirmed by the mode you choose.</p></li>
+  </ol>
+
+  <div class="split">
+    <div class="reveal">
+      <h3>Three ways to finish a word</h3>
+      <ul class="plain">
+        <li><b>MANUAL.</b> Confirm with a peace-sign gesture or the Space key.</li>
+        <li><b>TIMER.</b> The word closes after 2.5 seconds of silence.</li>
+        <li><b>GAP.</b> A pause of 1.2 seconds closes the word, like a space bar on a typewriter.</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <h3>Edit by hand when needed</h3>
+      <p>The transcript is read-only by default. Press <b>MANUAL EDIT</b> to correct text with the keyboard. Morse input pauses while you edit, then continues when you close it.</p>
+      <p class="fine">Everything runs on your computer. The video is never uploaded.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MORSE -->
+<section id="morse" class="section">
+  <div class="section-head reveal">
+    <p class="eyebrow">Morse, in one page</p>
+    <h2>Learn the code, then send it with your hand</h2>
+    <p>Morse code sends letters as short and long signals. Samuel Morse and Alfred Vail built it for the electric telegraph in the 1830s and 1840s, and the international version is still used for navigation beacons and amateur radio. Each letter is a pattern of dots (·) and dashes (—).</p>
+  </div>
+
+  <div class="rules reveal">
+    <table>
+      <thead><tr><th>Element</th><th>Length</th><th>In Northymorse</th></tr></thead>
+      <tbody>
+        <tr><td>Dot ·</td><td>1 unit</td><td>FIST held under 0.35 s</td></tr>
+        <tr><td>Dash —</td><td>3 units</td><td>FIST held 0.35 s or longer</td></tr>
+        <tr><td>Gap inside a letter</td><td>1 unit</td><td>OPEN hand between dots and dashes</td></tr>
+        <tr><td>Gap between letters</td><td>3 units</td><td>OPEN hand for 0.55 s closes a letter</td></tr>
+        <tr><td>Gap between words</td><td>7 units</td><td>Set by the word mode</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="example reveal">
+    <h3>Example: SOS</h3>
+    <p>The international distress signal. Short blocks are dots, long blocks are dashes. Read it left to right.</p>
+    <div class="timeline" role="img" aria-label="S is three dots, O is three dashes, S is three dots">
+      <span class="g"><i class="d"></i><i class="s"></i><i class="d"></i><i class="s"></i><i class="d"></i></span>
+      <span class="lg"></span>
+      <span class="g"><i class="l"></i><i class="s"></i><i class="l"></i><i class="s"></i><i class="l"></i></span>
+      <span class="lg"></span>
+      <span class="g"><i class="d"></i><i class="s"></i><i class="d"></i><i class="s"></i><i class="d"></i></span>
+    </div>
+    <p class="code"><b>S</b> ··· &nbsp;&nbsp; <b>O</b> ——— &nbsp;&nbsp; <b>S</b> ···</p>
+  </div>
+
+  <div class="tools">
+    <div class="encoder reveal">
+      <h3>Text to Morse</h3>
+      <label for="enc-input" class="sr">Text to encode</label>
+      <input id="enc-input" type="text" value="SOS HAND" maxlength="60" autocomplete="off" />
+      <p id="enc-out" class="enc-out" aria-live="polite"></p>
+      <div class="row">
+        <label for="enc-wpm" id="enc-wpm-label">15 WPM</label>
+        <input id="enc-wpm" type="range" min="5" max="25" value="15" aria-label="Speed in words per minute" />
+        <button id="enc-play" class="btn primary" type="button">Play sound</button>
+      </div>
+      <p id="enc-note" class="fine">Sound plays at the speed you choose. Good for learning by ear.</p>
+    </div>
+
+    <div class="alpha reveal">
+      <h3>Alphabet and digits</h3>
+      <p class="fine">Click any character to hear it.</p>
+      <div id="alphabet" class="alphabet"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GESTURES -->
+<section id="gestures" class="section">
+  <div class="section-head reveal">
+    <p class="eyebrow">Controls</p>
+    <h2>Gestures and keys</h2>
+    <p>Hold a gesture for one second to run a command. Every gesture has a keyboard shortcut.</p>
+  </div>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>Gesture</th><th>Action</th><th>Key</th></tr></thead>
+      <tbody>
+        <tr><td>Fist</td><td>Press the key</td><td>Space (hold)</td></tr>
+        <tr><td>Open hand</td><td>Release the key</td><td>Space (release)</td></tr>
+        <tr><td>Peace sign, 1 s</td><td>Confirm the word</td><td>Space</td></tr>
+        <tr><td>Three fingers, 1 s</td><td>Change the word mode</td><td>M</td></tr>
+        <tr><td>Rock sign, 1 s</td><td>Toggle the 3D view</td><td>P</td></tr>
+        <tr><td>Shaka, 1 s</td><td>Switch the hand</td><td>H</td></tr>
+        <tr><td>Point, 1 s</td><td>Open the settings island</td><td>I</td></tr>
+        <tr><td>L shape, 1 s</td><td>Open the cheat sheet</td><td>T</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="section">
+  <div class="section-head reveal">
+    <p class="eyebrow">Play · Signal Drill</p>
+    <h2>Send the word, one letter at a time</h2>
+    <p>A word appears with blanks. Key each letter in Morse, and a correct letter locks in. A wrong one costs a life. Turn hints off when you feel ready.</p>
+  </div>
+
+  <div class="game reveal">
+    <div class="game-stage">
+      <canvas id="game-hand" class="hand-canvas" aria-label="3D hand. Drag to rotate."></canvas>
+      <span class="tag">DRAG TO ROTATE</span>
+      <video id="cam-video" class="cam-video" playsinline muted hidden aria-label="Your camera, mirrored"></video>
+    </div>
+
+    <div class="game-panel">
+      <dl class="readout">
+        <div><dt>Word</dt><dd id="word">_ _ _ _</dd></div>
+        <div><dt>Keying</dt><dd id="buffer">&nbsp;</dd></div>
+        <div><dt>Hint</dt><dd id="hint">·—</dd></div>
+        <div class="row3">
+          <div><dt>Score</dt><dd id="score">0</dd></div>
+          <div><dt>Lives</dt><dd id="lives">♥♥♥</dd></div>
+          <div><dt>Key</dt><dd id="keystate">OPEN</dd></div>
+        </div>
+      </dl>
+
+      <p id="feedback" class="feedback" aria-live="polite">Hold Space or the key below to send your first letter.</p>
+
+      <button id="key-btn" class="key" type="button">HOLD TO KEY</button>
+
+      <div class="controls">
+        <button id="cam-btn" class="btn" type="button">Use camera</button>
+        <button id="hint-btn" class="btn ghost" type="button" aria-pressed="true">Hints: on</button>
+        <button id="reset-btn" class="btn ghost" type="button">Reset</button>
+      </div>
+      <p class="fine">Camera mode runs in your browser with MediaPipe. The browser asks for permission first, and the video stays on your device.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download" class="section">
+  <div class="section-head reveal">
+    <p class="eyebrow">Download</p>
+    <h2>Get the preview</h2>
+    <p>Version 0.1.0 is a preview for testing. The builds are not code-signed, so Windows and macOS show a security prompt the first time you open them.</p>
+  </div>
+  <div class="downloads">
+    <a class="dl reveal" href="https://github.com/TGO-root/northymorse/releases/tag/v0.1.0">
+      <b>Windows</b><span>Setup installer (recommended) and a portable zip</span>
+    </a>
+    <a class="dl reveal" href="https://github.com/TGO-root/northymorse/releases/tag/v0.1.0">
+      <b>macOS</b><span>DMG. Right-click the app and choose Open the first time.</span>
+    </a>
+    <a class="dl reveal" href="https://github.com/TGO-root/northymorse/releases/tag/v0.1.0">
+      <b>Linux</b><span>tar.gz archive. Run the program inside the folder.</span>
+    </a>
+  </div>
+  <ul class="reqs reveal">
+    <li>A webcam</li>
+    <li>OpenGL 3.x or newer for the 3D views</li>
+    <li>Windows 10 or newer, macOS 12 or newer, or a recent Linux desktop</li>
+    <li>No Python needed for the installers</li>
+  </ul>
+  <p class="fine reveal">Verify each download with the SHA-256 checksums listed in the release notes.</p>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section narrow">
+  <div class="section-head reveal">
+    <p class="eyebrow">Questions</p>
+    <h2>FAQ</h2>
+  </div>
+  <details class="reveal"><summary>Is my camera feed uploaded anywhere?</summary>
+    <p>No. The desktop app processes every frame on your computer. The browser demo runs MediaPipe on your device too. Nothing is sent to a server.</p></details>
+  <details class="reveal"><summary>Why does a short press sometimes become a dash?</summary>
+    <p>The threshold is 0.35 seconds. Use the + and − keys in the app to speed up or slow down the timing, or change DOT_MAX in the config file.</p></details>
+  <details class="reveal"><summary>Can I fix a mistake?</summary>
+    <p>Yes. Press MANUAL EDIT under the transcript to type corrections. Morse input pauses while you edit.</p></details>
+  <details class="reveal"><summary>Is the 3D hand a real mesh?</summary>
+    <p>No. It is a stylized model built from the 21 landmarks, with spheres at the joints and cylinders on the bones. A parametric hand model is planned.</p></details>
+  <details class="reveal"><summary>Can I use it with Persian text?</summary>
+    <p>Not yet. The desktop app decodes English letters, digits, and basic punctuation. Persian text rendering is on the roadmap.</p></details>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="foot-brand">
+    <img class="logo" src="assets/logo.svg" alt="Northymorse" />
+    <p>MIT License · Built by <b>TGO.lab</b></p>
+  </div>
+  <nav aria-label="Footer">
+    <a href="https://github.com/TGO-root/northymorse">Source</a>
+    <a href="https://github.com/TGO-root/northymorse/releases/tag/v0.1.0">Release</a>
+    <a href="https://github.com/TGO-root/northymorse/issues">Issues</a>
+  </nav>
+</footer>
+</body>
+</html>

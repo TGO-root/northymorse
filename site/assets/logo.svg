@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="100%" height="100%">
+  <defs>
+    
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3C4" />
+      <stop offset="50%" stop-color="#F7C948" />
+      <stop offset="100%" stop-color="#DE911D" />
+    </linearGradient>
+
+    
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  
+  <rect width="600" height="220" rx="20" fill="#0D0C12" />
+
+  
+  <g transform="translate(35, 20)" filter="url(#softGlow)">
+    
+    <path d="M 62 152 L 42 98 L 62 88 L 82 88 L 102 98 L 62 152 Z" fill="rgba(247, 201, 72, 0.12)" stroke="url(#goldGrad)" stroke-width="6" stroke-linejoin="round" />
+    
+    
+    <line x1="62" y1="152" x2="96" y2="144" stroke="url(#goldGrad)" stroke-width="6" stroke-linecap="round" />
+
+    
+    <g transform="translate(42, 98) rotate(-22)">
+      <circle cx="0" cy="-14" r="4.5" fill="#FFF3C4" />
+      <line x1="0" y1="-28" x2="0" y2="-46" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(62, 88) rotate(-6)">
+      <line x1="0" y1="-14" x2="0" y2="-34" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round" />
+      <circle cx="0" cy="-48" r="4.5" fill="#FFF3C4" />
+    </g>
+
+    
+    <g transform="translate(82, 88) rotate(8)">
+      <circle cx="0" cy="-13" r="4.5" fill="#FFF3C4" />
+      <line x1="0" y1="-26" x2="0" y2="-46" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round" />
+      <circle cx="0" cy="-60" r="4.5" fill="#FFF3C4" />
+    </g>
+
+    
+    <g transform="translate(102, 98) rotate(22)">
+      <line x1="0" y1="-14" x2="0" y2="-30" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round" />
+      <line x1="0" y1="-42" x2="0" y2="-56" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(96, 144) rotate(54)">
+      <circle cx="0" cy="-14" r="4.5" fill="#FFF3C4" />
+      <line x1="0" y1="-28" x2="0" y2="-48" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round" />
+    </g>
+
+    
+    <circle cx="62" cy="152" r="8" fill="#FFF3C4" />
+  </g>
+
+  
+  <g transform="translate(205, 118)">
+    <text x="0" y="0" font-family="&#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="44" letter-spacing="1.5">
+      <tspan fill="#F8FAFC" font-weight="300">northy</tspan><tspan fill="url(#goldGrad)" font-weight="700">morse</tspan>
+    </text>
+    
+    
+    <g transform="translate(2, 22)">
+      <rect x="0" y="0" width="22" height="5" rx="2.5" fill="#F7C948" />
+      <circle cx="32" cy="2.5" r="2.5" fill="#FFF3C4" />
+      
+      <rect x="52" y="0" width="22" height="5" rx="2.5" fill="#F7C948" opacity="0.6" />
+      <rect x="80" y="0" width="22" height="5" rx="2.5" fill="#F7C948" opacity="0.6" />
+      <circle cx="112" cy="2.5" r="2.5" fill="#FFF3C4" opacity="0.4" />
+    </g>
+  </g>
+</svg>
